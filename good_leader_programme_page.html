@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#2957A4;--deep:#142647;
+  --gold:#C9A55A;--gold-light:rgba(201,165,90,.12);
+  --line:var(--color-border-tertiary);
+  --line2:var(--color-border-secondary);
+}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary);line-height:1.7;-webkit-font-smoothing:antialiased}
+
+a{color:inherit;text-decoration:none}
+
+/* ── Masthead ── */
+.mast{border-bottom:0.5px solid var(--line2);padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mast .brand{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--color-text-secondary)}
+.mast .series{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-tertiary)}
+
+/* ── Hero ── */
+.hero{padding:64px 0 52px;border-bottom:0.5px solid var(--line2)}
+.hero .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:18px;display:block}
+.hero h1{font-size:52px;font-weight:500;line-height:1.06;color:var(--color-text-primary);margin-bottom:14px;max-width:16ch}
+.hero .sub{font-size:17px;color:var(--color-text-secondary);max-width:52ch;line-height:1.65;margin-bottom:28px}
+.hero .meta{display:flex;gap:0;flex-wrap:wrap;font-size:12px;color:var(--color-text-tertiary);letter-spacing:.06em}
+.hero .meta span{padding:0 16px;border-right:0.5px solid var(--line2)}
+.hero .meta span:first-child{padding-left:0}
+.hero .meta span:last-child{border-right:none}
+
+/* ── Section ── */
+.sec{padding:52px 0;border-bottom:0.5px solid var(--line2)}
+.sec:last-child{border-bottom:none}
+.sec-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:24px;display:block}
+.sec h2{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:16px}
+.sec p{font-size:15px;color:var(--color-text-secondary);max-width:62ch;margin-bottom:12px;line-height:1.72}
+.sec p:last-child{margin-bottom:0}
+
+/* ── Summary grid ── */
+.sum-grid{display:grid;grid-template-columns:100px 1fr;gap:0;border:0.5px solid var(--line2);margin-top:28px}
+.sum-row{display:contents}
+.sum-row .sk{padding:14px 16px 14px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--line2);border-right:0.5px solid var(--line2);white-space:nowrap}
+.sum-row .sv{padding:14px 0 14px 16px;font-size:14.5px;color:var(--color-text-primary);border-bottom:0.5px solid var(--line2);line-height:1.6}
+.sum-row:last-child .sk,.sum-row:last-child .sv{border-bottom:none}
+
+/* ── Philosophy ── */
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:0.5px solid var(--line2);margin-top:28px}
+.phil-item{background:var(--color-background-primary);padding:22px 20px}
+.phil-item .pi-num{font-size:11px;font-weight:500;color:var(--gold);margin-bottom:8px;letter-spacing:.06em;display:block}
+.phil-item .pi-title{font-size:14.5px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.phil-item .pi-body{font-size:13.5px;color:var(--color-text-secondary);line-height:1.65}
+
+/* ── Arcs ── */
+.arc{margin-bottom:40px}
+.arc:last-child{margin-bottom:0}
+.arc-header{display:flex;align-items:baseline;gap:14px;margin-bottom:4px;padding-bottom:10px;border-bottom:0.5px solid var(--line2)}
+.arc-num{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.06em;white-space:nowrap}
+.arc-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.arc-period{font-size:12px;color:var(--color-text-tertiary);margin-left:auto;white-space:nowrap}
+.arc-desc{font-size:13px;color:var(--color-text-tertiary);margin-bottom:14px;font-style:italic}
+.modules{display:flex;flex-direction:column;gap:0}
+.mod{display:grid;grid-template-columns:28px 180px 1fr;gap:0;padding:11px 0;border-bottom:0.5px solid var(--line2);align-items:start}
+.mod:last-child{border-bottom:none}
+.mod .mn{font-size:11.5px;color:var(--color-text-tertiary);font-weight:500;padding-top:1px}
+.mod .mt{font-size:14px;font-weight:500;color:var(--color-text-primary);padding-right:16px;line-height:1.4}
+.mod .mq{font-size:13.5px;color:var(--color-text-secondary);line-height:1.55}
+
+/* ── Delivery grid ── */
+.del-grid{display:grid;grid-template-columns:140px 1fr;gap:0;border:0.5px solid var(--line2);margin-top:4px}
+.del-row{display:contents}
+.del-row .dk{padding:13px 14px 13px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--line2);border-right:0.5px solid var(--line2)}
+.del-row .dv{padding:13px 0 13px 14px;font-size:14px;color:var(--color-text-primary);border-bottom:0.5px solid var(--line2);line-height:1.6}
+.del-row:last-child .dk,.del-row:last-child .dv{border-bottom:none}
+
+/* ── Evidence ── */
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:0.5px solid var(--line2);margin-top:28px}
+.ev-item{background:var(--color-background-primary);padding:20px 18px}
+.ev-item .ev-lv{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.06em;margin-bottom:6px;display:block}
+.ev-item .ev-name{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.ev-item .ev-body{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+
+/* ── Options ── */
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:0.5px solid var(--line2);margin-top:28px}
+.opt{background:var(--color-background-primary);padding:22px 20px}
+.opt .opt-tag{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.06em;margin-bottom:10px;display:block}
+.opt .opt-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.opt .opt-scope{font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;line-height:1.55}
+.opt .opt-price{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-top:12px}
+.opt .opt-note{font-size:12px;color:var(--color-text-tertiary);margin-top:3px}
+
+/* ── Steps ── */
+.steps{margin-top:28px}
+.step{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:0.5px solid var(--line2);align-items:start}
+.step:last-child{border-bottom:none}
+.step .sn{font-size:11.5px;font-weight:500;color:var(--gold);padding-top:2px}
+.step .sb strong{display:block;font-size:14.5px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.step .sb span{font-size:13.5px;color:var(--color-text-secondary)}
+
+/* ── Contact ── */
+.contact-row{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.contact-person .cp-name{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.contact-person .cp-title{font-size:13px;color:var(--color-text-secondary);line-height:1.55}
+
+/* ── Footer ── */
+.foot{border-top:0.5px solid var(--line2);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot p{font-size:12px;color:var(--color-text-tertiary);font-style:italic}
+
+/* ── Responsive ── */
+@media(max-width:680px){
+  .hero h1{font-size:36px}
+  .phil-grid,.evidence,.options{grid-template-columns:1fr}
+  .mod{grid-template-columns:24px 1fr;gap:6px}
+  .mod .mq{grid-column:2}
+  .sum-grid,.del-grid{grid-template-columns:90px 1fr}
+}
+</style>
+</head>
+<body>
+<div style="max-width:760px;margin:0 auto;padding:0 28px 60px">
+
+<h2 class="sr-only">The Good Leader Programme — a modular leadership development programme from CHRIST CEE</h2>
+
+<!-- Masthead -->
+<div class="mast">
+  <span class="brand">Centre for Executive Education &middot; CHRIST (Deemed to be University)</span>
+  <span class="series">School of Business and Management</span>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <span class="kicker">Leadership Development Programme</span>
+  <h1>The Good Leader Programme</h1>
+  <p class="sub">A modular, on-site leadership journey for clinical and administrative leaders in healthcare institutions. Twelve modules. Four arcs. Designed to be commissioned in full or one arc at a time.</p>
+  <div class="meta">
+    <span>12 modules &middot; 4 arcs</span>
+    <span>One module-day per month</span>
+    <span>Up to 25 participants</span>
+    <span>Certificate from CHRIST University</span>
+  </div>
+</div>
+
+<!-- At a glance -->
+<div class="sec">
+  <span class="sec-label">At a glance</span>
+  <div class="sum-grid">
+    <div class="sum-row"><div class="sk">What</div><div class="sv">A 12-module leadership journey in four arcs — Leading Self, Leading People, Leading Operations, Leading the Institution — deliverable in full or arc by arc.</div></div>
+    <div class="sum-row"><div class="sk">How</div><div class="sv">One module-day per month, on-site or at a CHRIST campus, scheduled around clinical rosters. Simulation-led sessions, coaching circles between modules, and action-learning projects tied to the institution's own KPIs.</div></div>
+    <div class="sum-row"><div class="sk">Who</div><div class="sv">An intact cohort of up to 25 — HODs, clinical leads, nursing leadership, and administrative heads — building a shared leadership language across the institution.</div></div>
+    <div class="sum-row"><div class="sk">Entry point</div><div class="sv">A three-module pilot arc over three months, with a satisfaction gate before any further commitment. No obligation to continue.</div></div>
+    <div class="sum-row"><div class="sk">Investment</div><div class="sv">₹6,000 per participant per module-day at full cohort strength, inclusive of diagnostics, simulations, coaching circles, and certification materials.</div></div>
+  </div>
+</div>
+
+<!-- Design philosophy -->
+<div class="sec">
+  <span class="sec-label">How learning is structured</span>
+  <div class="phil-grid">
+    <div class="phil-item">
+      <span class="pi-num">01</span>
+      <div class="pi-title">Experience before theory</div>
+      <div class="pi-body">Each module opens with a simulation, role-play, or live case. Participants act first; the framework is revealed in the debrief, when they are ready to receive it.</div>
+    </div>
+    <div class="phil-item">
+      <span class="pi-num">02</span>
+      <div class="pi-title">The institution is the classroom</div>
+      <div class="pi-body">Cases, data, and projects are drawn from the institution's own floors. Vocabulary, metrics, and challenges are co-designed before delivery begins.</div>
+    </div>
+    <div class="phil-item">
+      <span class="pi-num">03</span>
+      <div class="pi-title">Spacing over cramming</div>
+      <div class="pi-body">One module-day per month, with a facilitated coaching circle and a micro-learning sequence between modules. Behaviour change happens in the thirty days between sessions.</div>
+    </div>
+    <div class="phil-item">
+      <span class="pi-num">04</span>
+      <div class="pi-title">Evidence over attendance</div>
+      <div class="pi-body">Each arc ends with an action-learning project on a real institutional problem. Outcomes are measured and presented to senior leadership.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Programme architecture -->
+<div class="sec">
+  <span class="sec-label">Programme architecture</span>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:32px;max-width:60ch">Four arcs of three modules each. Each arc is self-contained with its own diagnostics, action-learning project, and debrief. Module titles are a starting position; final content is co-designed in a half-day workshop before delivery begins.</p>
+
+  <!-- Arc I -->
+  <div class="arc">
+    <div class="arc-header">
+      <span class="arc-num">Arc I</span>
+      <span class="arc-title">Leading Self: The Clinician-to-Leader Transition</span>
+      <span class="arc-period">Months 1–3</span>
+    </div>
+    <div class="arc-desc">The identity shift from expert to leader.</div>
+    <div class="modules">
+      <div class="mod"><span class="mn">1</span><span class="mt">The Leadership Mirror</span><span class="mq">Who am I as a leader? 360° diagnostic and TKI conflict-style assessment; the expert-to-leader identity transition.</span></div>
+      <div class="mod"><span class="mn">2</span><span class="mt">Composure Under Pressure</span><span class="mq">How do I lead when the stakes are clinical? Emotional regulation, decision-making under fatigue and uncertainty.</span></div>
+      <div class="mod"><span class="mn">3</span><span class="mt">The Disciplined Leader</span><span class="mq">Where does my time and attention go? Leader standard work, prioritisation, delegation, and hansei.</span></div>
+    </div>
+  </div>
+
+  <!-- Arc II -->
+  <div class="arc">
+    <div class="arc-header">
+      <span class="arc-num">Arc II</span>
+      <span class="arc-title">Leading People: Trust, Conflict, and Growth</span>
+      <span class="arc-period">Months 4–6</span>
+    </div>
+    <div class="arc-desc">The daily work of leading clinical and non-clinical teams.</div>
+    <div class="modules">
+      <div class="mod"><span class="mn">4</span><span class="mt">Building Trust &amp; Psychological Safety</span><span class="mq">Why do my people not speak up? Trust-building behaviours and error-reporting cultures that protect patients.</span></div>
+      <div class="mod"><span class="mn">5</span><span class="mt">Difficult Conversations &amp; Conflict</span><span class="mq">How do I handle the conversations I avoid? Simulation-based practice on clinical and inter-departmental conflicts.</span></div>
+      <div class="mod"><span class="mn">6</span><span class="mt">Coaching &amp; Growing Talent</span><span class="mq">How do I build my successors? Coaching skills for leaders and retention as a leadership outcome.</span></div>
+    </div>
+  </div>
+
+  <!-- Arc III -->
+  <div class="arc">
+    <div class="arc-header">
+      <span class="arc-num">Arc III</span>
+      <span class="arc-title">Leading Operations: Excellence the Healthcare Way</span>
+      <span class="arc-period">Months 7–9</span>
+    </div>
+    <div class="arc-desc">From clinical quality to institutional quality.</div>
+    <div class="modules">
+      <div class="mod"><span class="mn">7</span><span class="mt">The Patient-Experience Engine</span><span class="mq">What does the patient actually experience? Service excellence, moments of truth, and recovering from service failure.</span></div>
+      <div class="mod"><span class="mn">8</span><span class="mt">Kaizen as Leadership Practice</span><span class="mq">How do I improve my unit every week? Lean thinking, gemba rounds as a leadership ritual, and daily problem-solving.</span></div>
+      <div class="mod"><span class="mn">9</span><span class="mt">Leading with Data</span><span class="mq">What do my numbers tell me? Unit-level dashboards, quality and safety metrics, and making the case for change with evidence.</span></div>
+    </div>
+  </div>
+
+  <!-- Arc IV -->
+  <div class="arc">
+    <div class="arc-header">
+      <span class="arc-num">Arc IV</span>
+      <span class="arc-title">Leading the Institution: Strategy, Change, and Culture</span>
+      <span class="arc-period">Months 10–12</span>
+    </div>
+    <div class="arc-desc">Preparing leaders for institutional growth and transition.</div>
+    <div class="modules">
+      <div class="mod"><span class="mn">10</span><span class="mt">Strategic &amp; Financial Acumen</span><span class="mq">How does my unit create institutional value? Hospital economics, budgeting, and resource trade-offs for clinical leaders.</span></div>
+      <div class="mod"><span class="mn">11</span><span class="mt">Leading Change &amp; Growth</span><span class="mq">How do we scale without diluting? Change leadership, leading people through ambiguity, and transplanting culture into new teams.</span></div>
+      <div class="mod"><span class="mn">12</span><span class="mt">Stewarding the Culture — Capstone</span><span class="mq">Culture as a leadership responsibility. Capstone presentations of action-learning projects to senior leadership; valedictory and certification.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Delivery model -->
+<div class="sec">
+  <span class="sec-label">Delivery model</span>
+  <div class="del-grid">
+    <div class="del-row"><div class="dk">Cohort</div><div class="dv">Up to 25 participants — HODs, clinical leads, nursing leadership, and administrative heads. A second parallel cohort can be run for emerging leaders.</div></div>
+    <div class="del-row"><div class="dk">Rhythm</div><div class="dv">One full module-day per month (or two half-days where rosters require), on-site or at a CHRIST campus. Dates fixed a quarter in advance around clinical schedules.</div></div>
+    <div class="del-row"><div class="dk">Between modules</div><div class="dv">A 90-minute facilitated coaching circle (groups of 5–6), a micro-learning sequence, and project work on the arc's action-learning challenge.</div></div>
+    <div class="del-row"><div class="dk">Diagnostics</div><div class="dv">360° leadership feedback and TKI conflict-style assessment at entry. Repeat 360° at programme close to evidence behavioural shift.</div></div>
+    <div class="del-row"><div class="dk">Faculty</div><div class="dv">A dedicated CEE faculty team anchored by senior SBM faculty in leadership, HRM, and operations. Healthcare-sector guest practitioners for selected modules. The same team stays with the cohort for the full journey.</div></div>
+    <div class="del-row"><div class="dk">Materials</div><div class="dv">Custom simulations, role-play kits, case briefs, and participant workbooks — built for the institution, owned by the programme.</div></div>
+    <div class="del-row"><div class="dk">Certification</div><div class="dv">Certificate in Leadership Excellence from the Centre for Executive Education, CHRIST (Deemed to be University). Arc-level completion letters for modular engagements.</div></div>
+    <div class="del-row"><div class="dk">Governance</div><div class="dv">A joint steering group (institution HR/leadership sponsor + CEE programme director) reviews progress after every arc. Content is recalibrated against what the cohort and institution actually need.</div></div>
+  </div>
+</div>
+
+<!-- Evidence -->
+<div class="sec">
+  <span class="sec-label">How outcomes are measured</span>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:4px;max-width:60ch">A four-level evidence framework, agreed with the steering group at the outset of the programme.</p>
+  <div class="evidence">
+    <div class="ev-item">
+      <span class="ev-lv">Level 1</span>
+      <div class="ev-name">Reaction</div>
+      <div class="ev-body">Module-level participant ratings and qualitative feedback, reviewed after every module — not only at the end.</div>
+    </div>
+    <div class="ev-item">
+      <span class="ev-lv">Level 2</span>
+      <div class="ev-name">Learning</div>
+      <div class="ev-body">Pre/post capability self-assessments per arc; observed performance in simulations and role-plays.</div>
+    </div>
+    <div class="ev-item">
+      <span class="ev-lv">Level 3</span>
+      <div class="ev-name">Behaviour</div>
+      <div class="ev-body">Repeat 360° feedback at programme close, compared against the entry baseline; coaching-circle evidence of practice change.</div>
+    </div>
+    <div class="ev-item">
+      <span class="ev-lv">Level 4</span>
+      <div class="ev-name">Results</div>
+      <div class="ev-body">Action-learning project outcomes measured in the institution's own KPIs — attrition, patient-experience scores, throughput — presented to senior leadership.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Engagement options -->
+<div class="sec">
+  <span class="sec-label">Engagement options</span>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:4px;max-width:60ch">The programme is structured so that no institution needs to commit to the full journey upfront. All figures are indicative, exclusive of GST, for a cohort of up to 25.</p>
+  <div class="options">
+    <div class="opt">
+      <span class="opt-tag">Option A</span>
+      <div class="opt-title">Pilot arc</div>
+      <div class="opt-scope">3 modules + 3 coaching circles. One arc of the institution's choice, with diagnostics and one action-learning project.</div>
+      <div class="opt-price">₹4,50,000</div>
+      <div class="opt-note">3 months · satisfaction gate before further commitment</div>
+    </div>
+    <div class="opt">
+      <span class="opt-tag">Option B</span>
+      <div class="opt-title">Full programme</div>
+      <div class="opt-scope">12 modules + 12 coaching circles, full diagnostics, four action-learning projects, capstone jury, and certification.</div>
+      <div class="opt-price">₹16,80,000</div>
+      <div class="opt-note">12 months · invoiced arc by arc</div>
+    </div>
+    <div class="opt">
+      <span class="opt-tag">Option C</span>
+      <div class="opt-title">Annual partnership</div>
+      <div class="opt-scope">Two parallel cohorts (senior + emerging leaders), train-the-trainer for internal facilitators, and annual leadership pipeline reviews.</div>
+      <div class="opt-price">From ₹30,00,000 p.a.</div>
+      <div class="opt-note">Annual, renewable · scope agreed jointly</div>
+    </div>
+  </div>
+</div>
+
+<!-- Next steps -->
+<div class="sec">
+  <span class="sec-label">Next steps</span>
+  <div class="steps">
+    <div class="step"><span class="sn">01</span><div class="sb"><strong>Discovery conversation</strong><span>90 minutes with HR and clinical leadership to discuss priorities, cohort composition, and success measures.</span></div></div>
+    <div class="step"><span class="sn">02</span><div class="sb"><strong>Co-design workshop</strong><span>A half-day session at no cost. Finalises arc sequence, module emphases, and project themes before any commercial commitment.</span></div></div>
+    <div class="step"><span class="sn">03</span><div class="sb"><strong>Pilot arc</strong><span>Option A commissioned. Diagnostics administered and Module 1 delivered within four to six weeks of sign-off.</span></div></div>
+    <div class="step"><span class="sn">04</span><div class="sb"><strong>Satisfaction gate</strong><span>Arc-end review at the end of month three. Decision to continue with Option B or C. No obligation beyond the pilot.</span></div></div>
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="sec" style="border-bottom:none;padding-bottom:0">
+  <span class="sec-label">Contact</span>
+  <div class="contact-row">
+    <div class="contact-person">
+      <div class="cp-name">Dr. Sathiyaseelan Balasundaram</div>
+      <div class="cp-title">Professor &amp; Head — HRM<br>School of Business and Management<br>Centre for Executive Education, CHRIST (Deemed to be University), Bengaluru</div>
+    </div>
+    <div class="contact-person">
+      <div class="cp-name">Dr. Santosh Basavaraj</div>
+      <div class="cp-title">Associate Professor and Head — MBA HR Specialisation<br>Programme Anchor, The Good Leader Programme<br>School of Business and Management, CHRIST (Deemed to be University), Bengaluru</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="foot">
+  <p>The Good Leader Programme &middot; Centre for Executive Education &middot; CHRIST (Deemed to be University), Bengaluru</p>
+  <p>Private &amp; Confidential &middot; June 2026</p>
+</div>
+
+</div>
+</body>
+</html>
